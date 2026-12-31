@@ -112,30 +112,23 @@ nav a[href="#contact"]{color:var(--blue);text-decoration:underline;text-decorati
   padding:clamp(24px,3vw,48px) 0 clamp(44px,5vw,76px);
 }
 .detail{font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
-.case-index,.case-label{font-size:13px;letter-spacing:.08em;color:#64635f}
-.case-index{display:flex;gap:16px;align-items:center;font-weight:500}
-.case-index span{width:44px;height:1px;background:currentColor}
-.case-layout h3{
-  font-size:clamp(48px,5.65vw,80px);font-weight:600;line-height:1.13;
-  letter-spacing:-.055em;margin:26px 0 12px
-}
-.case-story{margin:0;font-size:clamp(16px,1.25vw,19px);line-height:1.85;color:#3d393a;text-wrap:balance}
-.case-results{margin:28px 0 24px;background:#efefed;border-radius:14px;padding:clamp(22px,2vw,32px)}
+.case-label{font-size:13px;letter-spacing:.08em;color:#64635f}
+.case-story{margin:0;font-size:clamp(16px,1.25vw,19px);line-height:1.85;color:#3d393a;text-wrap:pretty}
+.case-results{background:#efefed;border-radius:14px;padding:clamp(22px,2vw,32px)}
 .case-results p{margin:8px 0 0;line-height:1.75;color:#423f3f;text-wrap:pretty}
-#social .case-results p{text-wrap:balance}
 .case-stats{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
 .case-stats button{display:grid;gap:7px;cursor:zoom-in}
 .case-stats strong{font:bold clamp(24px,2.48vw,38px)/1.2 Arial,sans-serif;letter-spacing:-.05em;color:#111}
 .case-stats small{font-size:clamp(12px,1vw,15px);font-weight:500}
 .case-stats button:hover strong,.case-gallery button:hover b{color:var(--blue)}
-.case-roles{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.case-roles span{border-radius:30px;border:1px solid #312d2e;font-size:14px;font-weight:500;padding:4px 14px}
+.case-roles{margin-top:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.case-roles span{border-radius:30px;border:1px solid #312d2e;font-size:14px;font-weight:500;padding:4px clamp(9px,1vw,14px)}
 .case-roles .case-label{margin-right:10px}
 .case-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:20px;border-top:1px solid var(--line);padding-top:26px}
-.case-line h4{margin:0;font-size:23px;font-weight:600;letter-spacing:-.04em}
+.case-line h3{margin:0;font-size:23px;font-weight:600;letter-spacing:-.04em}
 .case-line small{font-size:13px;color:#6a6868;letter-spacing:.04em;margin-left:14px;font-weight:400}
 .case-line>span,.case-caption small{font-size:13px;color:#565353}
-.case-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));--gutter:clamp(14px,1.6vw,28px);gap:var(--gutter)}
+.case-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.6vw,28px);align-items:start}
 .case-gallery button{cursor:zoom-in}
 .case-gallery button:hover .frame{outline-color:var(--blue)}
 .case-caption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 5px;margin-top:10px}
@@ -145,21 +138,17 @@ nav a[href="#contact"]{color:var(--blue);text-decoration:underline;text-decorati
   .case-roles span{font-size:13px;padding:4px 10px}
   .case-roles{gap:6px}
   .case-caption{display:grid}
+  .case-roles .case-label{width:100%;margin:0 0 3px}
   .case-results{padding:20px}
   .case-results p{font-size:15px}
 }
 @media(max-width:900px){
   .case-layout{grid-template-columns:1fr;gap:22px;padding:18px 0 36px}
-  .case-layout h3{margin:16px 0 0;font-size:clamp(38px,8vw,58px)}
-  .case-results{margin:20px 0}
   .case-stats strong{font-size:clamp(21px,5vw,34px)}
   .case-stats small{font-size:14px}
-  .case-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .case-roles{margin-top:16px}
 }
 @media(max-width:650px){
-  .case-index{font-size:11px;gap:10px}
-  .case-index span{width:32px}
-  .case-layout h3{font-size:clamp(36px,11.3vw,63px);line-height:1.12}
   .case-story{font-size:15px;line-height:1.78}
   .case-results{padding:18px 15px;border-radius:11px}
   .case-results p{font-size:14px;margin-top:6px}
@@ -168,14 +157,13 @@ nav a[href="#contact"]{color:var(--blue);text-decoration:underline;text-decorati
   .case-stats small span{display:block;white-space:nowrap}
   .case-stats button{gap:5px}
   .case-stats{gap:8px;margin-top:19px}
-  .case-roles .case-label{width:100%;margin:0 0 3px}
   .case-roles span{font-size:12px;padding:4px clamp(5px,2.5vw,10px)}
-  .case-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
-  .case-caption{margin-top:6px}
-  .case-caption b{font-size:16px}
-  .case-caption small,.case-label,.case-line>span{font-size:12px}
+  .case-caption{display:block;text-align:center;margin-top:6px;line-height:1.35}
+  .case-caption b{font-size:clamp(11px,3.05vw,15px)}
+  .case-caption small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .case-label,.case-line>span{font-size:12px}
   .case-line{margin-bottom:14px;padding-top:20px}
-  .case-line h4{font-size:19px}
+  .case-line h3{font-size:19px}
   .case-line small{display:none}
   .case-layout{padding:14px 0 30px;gap:19px}
 }
@@ -206,7 +194,6 @@ html:has(#proof-viewer[open]){overflow:hidden}
 /* Same thumbnail size for all case studies. The dialog shows the full individual work. */
 [data-proof]{padding:0;border:0;background:none;text-align:left;color:inherit;font:inherit;min-width:0}
 [data-proof]:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.case-gallery{align-items:start}
 .frame{display:block;position:relative;aspect-ratio:1;overflow:hidden;background:#efefed;outline:1px solid #1515151a;outline-offset:-1px}
 .frame .proof{
   position:absolute;top:50%;left:50%;
@@ -218,9 +205,6 @@ html:has(#proof-viewer[open]){overflow:hidden}
 #strategy-1 .proof,#creative-1 .proof{top:0;transform:translateX(-50%)}
 .proof img{pointer-events:none}
 
-@media(min-width:901px){
-  #launch .case-gallery{grid-template-columns:repeat(4,calc((100% - 4 * var(--gutter)) / 5));justify-content:space-between}
-}
 @keyframes focus-in{
   from{filter:blur(var(--blur,12px));opacity:0}
   to{filter:blur(0);opacity:1}
@@ -234,8 +218,6 @@ html:has(#proof-viewer[open]){overflow:hidden}
 }
 @media(max-width:650px){
   .detail{--blur:7px}
-  .case-gallery .revealed:nth-child(odd){animation-delay:0s}
-  .case-gallery .revealed:nth-child(even){animation-delay:.1s}
 }
 
 /* About and LinkedIn profile */
