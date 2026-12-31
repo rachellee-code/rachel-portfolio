@@ -122,6 +122,7 @@ nav a[href="#contact"]{color:var(--blue);text-decoration:underline;text-decorati
 .case-stats small{font-size:clamp(12px,1vw,15px);font-weight:500}
 .case-stats button:hover strong,.case-gallery button:hover b{color:var(--blue)}
 .case-roles{margin-top:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.case-layout>.case-roles{margin-top:0}
 .case-roles span{border-radius:30px;border:1px solid #312d2e;font-size:14px;font-weight:500;padding:4px clamp(9px,1vw,14px)}
 .case-roles .case-label{margin-right:10px}
 .case-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:20px;border-top:1px solid var(--line);padding-top:26px}
