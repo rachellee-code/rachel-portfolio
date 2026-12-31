@@ -129,6 +129,8 @@ nav a[href="#contact"]{color:var(--blue);text-decoration:underline;text-decorati
 .case-line h3{margin:0;font-size:23px;font-weight:600;letter-spacing:-.04em}
 .case-line small{font-size:13px;color:#6a6868;letter-spacing:.04em;margin-left:14px;font-weight:400}
 .case-line>span,.case-caption small{font-size:13px;color:#565353}
+#launch .case-line{margin-bottom:6px}
+.project-note{display:flex;flex-wrap:wrap;gap:0 10px;margin:0 0 16px;font-size:13px;line-height:1.7;color:#64635f}
 .case-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.6vw,28px);align-items:start}
 .case-gallery button{cursor:zoom-in}
 .case-gallery button:hover .frame{outline-color:var(--blue)}
