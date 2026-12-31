@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>Rachel Li 李冰 · 海外营销作品集</title><meta name="description" content="李冰的海外营销作品集，收录海外社媒运营、品牌创意、国际公关及 DTC 整合营销案例。"><link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png"><link rel="stylesheet" href="style.css?v=case-7"><link rel="stylesheet" href="particles.css?v=2"><script src="particles.js?v=2" defer></script></head><body><header><a class="brand" href="#top" lang="en"><i aria-hidden="true">ℛ</i> Rachel Li</a><nav><a href="#work">作品</a><a href="#about">关于</a><a href="#contact">联系</a></nav></header><main id="top"><section class="hero"><div class="wrap"><p class="kicker">李冰 <span>/</span> OVERSEAS MARKETING</p><h1 lang="en">Integrated<br><em>marketing.</em></h1><p class="intro">我从 B2B 设备品牌的海外传播起步，<br>如今专注于美国 DTC 市场的内容与增长。</p><a class="work-link" href="#work">浏览案例 <span>↓</span></a></div><div class="stream" aria-hidden="true"><img class="ribbon" src="assets/current.webp" alt=""><canvas></canvas></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>Rachel Li 李冰 · 海外营销作品集</title><meta name="description" content="李冰的海外营销作品集，收录海外社媒运营、品牌创意、国际公关及 DTC 整合营销案例。"><link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png"><link rel="stylesheet" href="style.css?v=case-8"><link rel="stylesheet" href="particles.css?v=2"><script src="particles.js?v=2" defer></script></head><body><header><a class="brand" href="#top" lang="en"><i aria-hidden="true">ℛ</i> Rachel Li</a><nav><a href="#work">作品</a><a href="#about">关于</a><a href="#contact">联系</a></nav></header><main id="top"><section class="hero"><div class="wrap"><p class="kicker">李冰 <span>/</span> OVERSEAS MARKETING</p><h1 lang="en">Integrated<br><em>marketing.</em></h1><p class="intro">我从 B2B 设备品牌的海外传播起步，<br>如今专注于美国 DTC 市场的内容与增长。</p><a class="work-link" href="#work">浏览案例 <span>↓</span></a></div><div class="stream" aria-hidden="true"><img class="ribbon" src="assets/current.webp" alt=""><canvas></canvas></div>
 <span class="edition">PORTFOLIO　/　2026</span></section><section id="work" class="wrap works"><div class="section-title"><h2 lang="en">Selected work<span>.</span></h2><span>案例索引　/　01—04</span></div>
 <dl class="capabilities" aria-label="营销能力">
   <div><dt lang="en">Content</dt><dd>内容策略与创意策划</dd></div>
@@ -253,26 +253,40 @@
   openLinkedCase();
   window.addEventListener('hashchange', openLinkedCase);
 
-  // Reveal only the elements that have entered the viewport.
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || !entry.target.closest('details[open]')) continue;
-        const el = entry.target;
-        reveal.unobserve(el);
-        if (el.matches(':focus-within')) continue;
-        el.classList.add('revealed');
-        const finish = () => {
-          el.classList.remove('revealed');
-          el.removeEventListener('animationend', finish);
-          el.removeEventListener('focusin', finish);
-        };
-        el.addEventListener('animationend', finish);
-        el.addEventListener('focusin', finish);
-      }
-    }, { threshold: 0.01 });
-    document.querySelectorAll('.case-layout > div, .case-gallery button').forEach(el => reveal.observe(el));
-  }
+  // Keep native disclosure behavior when motion is disabled or unavailable.
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.works details').forEach(panel => {
+    const body = panel.querySelector('.detail');
+    let animation;
+    panel.querySelector('summary').addEventListener('click', event => {
+      if (!body.animate || reducedMotion.matches || event.defaultPrevented) return;
+      event.preventDefault();
+      const opening = !panel.open || panel.classList.contains('closing');
+      const collapsed = { height: '0px', marginBottom: '0px', opacity: 0, transform: 'translateY(-6px)' };
+      const measure = () => {
+        const { height, marginBottom, opacity, transform } = getComputedStyle(body);
+        return { height, marginBottom, opacity, transform };
+      };
+      // On a second tap, continue from the current frame.
+      const from = panel.open ? measure() : collapsed;
+      if (animation) animation.cancel();
+      panel.open = true;
+      panel.classList.toggle('closing', !opening);
+      panel.classList.add('animating');
+      animation = body.animate([from, opening ? measure() : collapsed], {
+        duration: opening ? 320 : 230,
+        easing: opening ? 'cubic-bezier(.22,.75,.25,1)' : 'cubic-bezier(.4,0,.3,1)',
+        fill: 'both'
+      });
+      animation.onfinish = e => {
+        if (animation !== e.target) return;
+        panel.open = opening;
+        panel.classList.remove('animating', 'closing');
+        animation.cancel();
+        animation = null;
+      };
+    });
+  });
 
   const copyButton = document.getElementById('copy-wechat');
   const wechat = document.getElementById('wechat-id');
