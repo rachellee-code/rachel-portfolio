@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>Rachel Li 李冰 · 海外整合营销作品集</title><meta name="description" content="李冰的海外整合营销作品集，从 B2B 设备出海到美国 DTC 市场，展示市场洞察、整合营销、媒介增长与渠道合作。"><link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png?v=r2"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/rachel-mark.svg"><link rel="stylesheet" href="style.css?v=mark-1"><link rel="stylesheet" href="particles.css?v=2"><script src="particles.js?v=4" defer></script></head><body><header><a class="brand" href="#top" lang="en"><img class="brand-mark" src="assets/rachel-mark.svg" alt="" width="34" height="34">Rachel Li</a><nav><a href="#about">关于</a><a href="#work">作品</a><a href="#contact">联系</a></nav></header><main id="top"><section class="hero"><div class="wrap"><p class="kicker">李冰 <span>/</span> OVERSEAS MARKETING</p><h1 lang="en">Integrated<br><em>marketing.</em></h1><p class="intro">从 B2B 设备出海到美国 DTC 市场，<br>围绕获客与销售目标，统筹品牌传播与渠道营销。</p><a class="work-link" href="#work">浏览案例 <span>↓</span></a></div><div class="stream" aria-hidden="true"><img class="ribbon" src="assets/current.webp" alt=""><canvas></canvas></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>Rachel Li 李冰 · 海外整合营销作品集</title><meta name="description" content="李冰的海外整合营销作品集，从 B2B 设备出海到美国 DTC 市场，展示市场洞察、整合营销、媒介增长与渠道合作。"><link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png?v=r2"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/rachel-mark.svg"><link rel="stylesheet" href="style.css?v=wechat-1"><link rel="stylesheet" href="particles.css?v=2"><script src="particles.js?v=4" defer></script></head><body><header><a class="brand" href="#top" lang="en"><img class="brand-mark" src="assets/rachel-mark.svg" alt="" width="34" height="34">Rachel Li</a><nav><a href="#about">关于</a><a href="#work">作品</a><a href="#contact">联系</a></nav></header><main id="top"><section class="hero"><div class="wrap"><p class="kicker">李冰 <span>/</span> OVERSEAS MARKETING</p><h1 lang="en">Integrated<br><em>marketing.</em></h1><p class="intro">从 B2B 设备出海到美国 DTC 市场，<br>围绕获客与销售目标，统筹品牌传播与渠道营销。</p><a class="work-link" href="#work">浏览案例 <span>↓</span></a></div><div class="stream" aria-hidden="true"><img class="ribbon" src="assets/current.webp" alt=""><canvas></canvas></div>
 <span class="edition">PORTFOLIO　/　2026</span></section>
 <section class="about wrap" id="about">
   <div class="identity">
@@ -311,7 +311,13 @@
     <span class="channel-label">微信 / WeChat</span>
     <div class="wechat">
       <span id="wechat-id">Aimerk9</span>
-      <button type="button" id="copy-wechat" aria-live="polite" hidden>复制微信号</button>
+      <button type="button" id="copy-wechat" aria-label="复制微信号" aria-live="polite" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+          <g class="paper"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.7"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 3H5.5A2.5 2.5 0 0 0 3 5.5V13a2.5 2.5 0 0 0 2.5 2.5"/></g>
+          <path class="check" d="M4.5 12.5 9.5 17.5 20 7" stroke-width="2" pathLength="1"/>
+        </svg>
+        <span>复制</span>
+      </button>
       <span role="status" id="copy-status"></span>
     </div>
   </div>
@@ -390,21 +396,28 @@
   const statusText = document.getElementById('copy-status');
   if (navigator.clipboard?.writeText) {
     copyButton.hidden = false;
+    const label = copyButton.querySelector('span');
     let resetTimer;
+    function showCopied(success) {
+      copyButton.classList.toggle('copied', success);
+      label.textContent = success ? '已复制' : '复制';
+      copyButton.setAttribute('aria-label', success ? '微信号已复制' : '复制微信号');
+    }
     copyButton.addEventListener('click', async () => {
-      clearTimeout(resetTimer);
       try {
         await navigator.clipboard.writeText(wechat.textContent);
-        copyButton.textContent = '已复制 ✓';
+        showCopied(true);
         statusText.textContent = '';
       } catch {
+        showCopied(false);
         window.getSelection()?.selectAllChildren(wechat);
         statusText.textContent = '请长按微信号复制';
       }
+      clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
-        copyButton.textContent = '复制微信号';
+        showCopied(false);
         statusText.textContent = '';
-      }, 3000);
+      }, 2500);
     });
   }
 </script>
