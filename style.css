@@ -24,14 +24,15 @@ details.animating .detail{overflow:hidden}
 .outro-art img{mix-blend-mode:multiply}
 .outro-art.has-particles img{visibility:hidden}
 @media(max-width:760px){
+  .outro{--signoff:clamp(150px,41vw,210px)}
   .outro .wrap{padding:16px 0 0}
   .outro-copy{width:100%}
   .outro h2{font-size:clamp(36px,11.15vw,64px)}
   .outro-copy .outro-focus{margin:18px 0 12px;font-size:13px;letter-spacing:.06em}
   .outro-copy p{margin-top:8px;line-height:1.75}
-  .signature{margin-top:20px;font-size:27px}
+  .signature{display:flex;flex-direction:column;justify-content:center;width:fit-content;margin:10px 0 0 auto;height:var(--signoff);font-size:27px}
   .signature::before{margin-bottom:12px}
-  .outro-art{position:relative;width:100%;height:clamp(142px,41vw,230px);margin:4px 0 12px;mask-image:none;-webkit-mask-image:none}
+  .outro-art{inset:auto auto 0 0;width:calc(94% - 130px);height:var(--signoff)}
 }
 
 /* Contact and case links */
@@ -39,8 +40,7 @@ footer .kicker{margin:0}
 .channels{display:grid;grid-template-columns:1.15fr 1fr .75fr;gap:4%;margin-top:20px}
 .email,.profile-link,#wechat-id{font:clamp(24px,2.45vw,32px)/1.3 Georgia,serif;letter-spacing:-.025em}
 .email,.profile-link{width:fit-content}
-.profile-link{display:inline-flex;align-items:center;min-height:44px;gap:10px}
-.profile-link span{color:var(--blue);font:18px Arial,sans-serif}
+.profile-link{display:inline-flex;align-items:center;min-height:44px}
 .profile-link:hover{text-decoration:underline;text-underline-offset:5px}
 .channel-label{display:block;font-size:13px;color:#565c55;margin-bottom:3px}
 .email,.wechat{display:flex;align-items:center;min-height:44px}

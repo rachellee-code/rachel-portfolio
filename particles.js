@@ -44,16 +44,18 @@
       canvas.width=Math.round(W*ratio); canvas.height=Math.round(H*ratio);
       ctx.setTransform(ratio,0,0,ratio,0,0);
       // The visible portion is cropped in the same way as the desktop and mobile container.
-      first=mobile ? 0.075:0;span=mobile ? 0.85:.795;
+      const compactHero=mobile && !dispersing;
+      first=compactHero ? 0.075 : 0;
+      span=compactHero ? 0.85 : .795;
       zoom=mobile?Math.max(.85,Math.min(1.27,W/390)):Math.min(1.85,Math.max(1.24,W/680));
-      base=H*(mobile ? 0.08:.135);height=H*(mobile ? 0.86:.84);
+      base=H*(compactHero ? 0.08:.135);height=H*(compactHero ? 0.86:.84);
       for(let j=0;j<slices;j++){
         const s=first+span*j/(slices-1);
         a[j]=base+height*curve(upper,s);
         b[j]=base+height*curve(lower,s);
         g[j]=curve(gold,s);
       }
-      rows=dispersing ? (mobile?40:62) : (mobile?68:104);
+      rows=dispersing ? (mobile?46:62) : (mobile?68:104);
       const cols=mobile?Math.round(Math.min(174, W/3.2)):Math.round(Math.min(255,W/3.65));
       N=rows*cols;
       [u,v,phase,seed,depth,rx,ry,weight,dx,dy,vx,vy,delay]=Array.from({length:13},()=>new Float32Array(N));
@@ -83,6 +85,8 @@
       const damp=Math.exp(-dt*8.35);
       const drift=mobile?0.017:0.013;
       const wind=height*.032;
+      // Keep a recognizable curve beside the signature on narrow screens.
+      const scatter=dispersing && mobile ? .42 : 1;
       for(let j=0;j<slices;j++){
         const f=j/slices;
         noise[j]=wind*(Math.sin(f*TAU*1.5-t*1.22)+.32*Math.sin(f*TAU*2.4+t*.91));
@@ -109,7 +113,7 @@
         if(show){
           // The closing ribbon unravels from the leading edge, leaving a soft trail.
           const out = dispersing
-            ? smooth((age-.45-1.8*(1-u[i])-delay[i])/(1.65+seed[i])) * (.08+.92*smooth(u[i]))
+            ? smooth((age-.45-1.8*(1-u[i])-delay[i])/(1.65+seed[i])) * scatter * (.08+.92*smooth(u[i]))
             : 1-smooth((age-delay[i])/(1.17+.83*seed[i]));
           const s=out*(1-out);
           px+=out*(rx[i]-.24*ry[i]*Math.sin(t+p))+s*height*.26*Math.sin(p+t);
