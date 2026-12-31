@@ -4,8 +4,6 @@
   const canvas = hero.querySelector('canvas');
   const ctx = canvas.getContext('2d', {alpha:true});
   if (!ctx) return;
-  const controls = hero.querySelector('.ribbon-actions');
-  const replay = document.getElementById('reassemble');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width:760px)');
   const clamp = v => Math.max(0,Math.min(1,v));
@@ -30,7 +28,7 @@
     p.beginPath(); p.arc(8,8,7.3,0,TAU);p.fillStyle=c;p.fill();
     return sprite;
   });
-  let W,H,mobile,zoom,N,box,age=0,time=0,last=0,frame=0,active=true,initial=true;
+  let W,H,mobile,zoom,N,box,age=0,time=0,last=0,frame=0,active=true;
   let u,v,phase,seed,depth,rx,ry,weight,dx,dy,vx,vy,delay,rows;
   let first,span,base,height,step=0;
   const pointer={x:-9999,y:-9999,down:false,id:null,inRange:false,until:0};
@@ -113,11 +111,10 @@
         const f=clamp((age-delay[i])/(1.17+.83*seed[i]));
         const out=1-smooth(f);
         const s=out*(1-out);
-        const q=initial ? out : out*smooth(age/.64);
-        px+=q*(rx[i]-.24*ry[i]*Math.sin(t+p))+s*height*.26*Math.sin(p+t);
-        py+=q*(ry[i]+.11*rx[i]*Math.sin(t+p))+s*height*.22*Math.cos(p+t);
-        alpha*=1-.64*q;
-        size*=1+.6*q;
+        px+=out*(rx[i]-.24*ry[i]*Math.sin(t+p))+s*height*.26*Math.sin(p+t);
+        py+=out*(ry[i]+.11*rx[i]*Math.sin(t+p))+s*height*.22*Math.cos(p+t);
+        alpha*=1-.64*out;
+        size*=1+.6*out;
       }
       if(pointer.inRange||time<pointer.until){
         const xx=px-pointer.x, yy=py-pointer.y, sq=xx*xx+yy*yy;
@@ -178,12 +175,9 @@
   hero.addEventListener('pointerleave',release);
   hero.addEventListener('lostpointercapture',e=>{if(e.pointerId===pointer.id)release()});
   window.addEventListener('blur',release);
-  replay.addEventListener('click',()=>{
-    release();initial=false;age=0;last=0;start();
-  });
   reset();
   if(reduced.matches){age=4;step=-2;}
-  draw(0);hero.classList.add('has-particles');controls.hidden=false;
+  draw(0);hero.classList.add('has-particles');
   if('ResizeObserver' in window){
     new ResizeObserver(()=>{
       if(canvas.clientWidth===Math.round(W)&&canvas.clientHeight===Math.round(H))return;

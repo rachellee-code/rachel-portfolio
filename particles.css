@@ -4,27 +4,14 @@
 .stream canvas{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden}
 .has-particles .stream canvas{visibility:visible}
 .has-particles .ribbon{visibility:hidden}
-.ribbon-actions{position:absolute;display:flex;align-items:center;gap:18px;left:6%;bottom:9px}
-.ribbon-actions[hidden]{display:none}
-.ribbon-actions button{background:transparent;display:flex;align-items:center;gap:7px;font:inherit;font-size:13px;min-height:44px;cursor:pointer;padding:0 4px 0 0;border:0;color:var(--blue)}
-.ribbon-actions svg{width:16px;height:16px;transition:transform .48s}
-.ribbon-actions button:active svg{transform:rotate(-160deg);transition:none}
-.ribbon-actions button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.ribbon-actions span{font-size:12px;color:#676e69}
-.ribbon-actions span::before{content:"移动鼠标，拨动粒子"}
 @media(min-width:761px){
-  .hero{padding-bottom:74px}
-  .ribbon-actions{left:max(6%,calc((100vw - 1240px)/2))}
   .stream{mask-image:linear-gradient(90deg,transparent,#000 24%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%)}
 }
-@media(pointer:coarse){.ribbon-actions span::before{content:"划过丝带，拨动粒子"}}
 @media(max-width:760px){
-  .hero{padding-bottom:50px}
   .stream{position:relative;inset:auto;height:clamp(186px,55vw,310px);margin-top:4px}
   .stream .ribbon{width:132%;height:100%;right:auto}
   .has-particles .stream canvas{pointer-events:auto;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
-  .ribbon-actions{bottom:5px;gap:13px}
   .edition{bottom:20px;letter-spacing:.06em}
 }
-@media(max-width:540px){.has-particles .edition{display:none}.ribbon-actions{right:6%;justify-content:space-between}}
+@media(max-width:540px){.has-particles{padding-bottom:0}.has-particles .edition{display:none}}
 @media(any-pointer:coarse) and (min-width:761px){.hero.has-particles{touch-action:pan-y pinch-zoom}}
